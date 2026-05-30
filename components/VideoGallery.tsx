@@ -174,7 +174,7 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { FaPlay, FaTimes } from "react-icons/fa";
 
 type YouTubeVideo = {
