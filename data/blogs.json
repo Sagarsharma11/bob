@@ -1,5 +1,172 @@
 [
   {
+    "id": 13,
+    "slug": "team-equipment-and-contribution-policy",
+    "title": "Team Equipment & Contribution Policy – Blasters of Bharat",
+    "author": "BOB Admin Team",
+    "date": "2026-12-18",
+    "description": "How Blasters of Bharat handles team-owned equipment, player contributions, borrowing, and what happens when a player leaves the team.",
+    "tags": [
+      "Blasters of Bharat",
+      "Team Policy",
+      "Equipment",
+      "Contributions",
+      "Cricket",
+      "Sportsmanship"
+    ],
+    "readTime": 4,
+    "content": [
+      {
+        "type": "heading",
+        "value": "Why This Page Exists"
+      },
+      {
+        "type": "paragraph",
+        "value": "Blasters of Bharat runs on shared effort. Over time, many of us have chipped in to buy things the whole team uses: bats, gloves, kit bags, jerseys and more. Players also come and go, because of new jobs, new cities, or a move to another team."
+      },
+      {
+        "type": "paragraph",
+        "value": "This page sets out, in one place, how team equipment and contributions work, so that everyone knows the rules in advance and no one has to argue about them later. It applies equally to every player, including the captain."
+      },
+      {
+        "type": "heading",
+        "value": "1. What Counts as a Team Asset"
+      },
+      {
+        "type": "paragraph",
+        "value": "Any item bought for the team, using money collected from team members, is a team asset. This includes, but is not limited to:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Team bats (including the sixer bat)",
+          "Wicketkeeping and batting gloves bought for the team",
+          "Kit bags, balls, stumps and other match equipment",
+          "Anything else purchased in the team's name"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "value": "A team asset belongs to Blasters of Bharat as a team, not to any individual, even if that individual paid a larger share."
+      },
+      {
+        "type": "heading",
+        "value": "2. Personal Equipment Stays Personal"
+      },
+      {
+        "type": "paragraph",
+        "value": "If a player buys something fully with their own money, for their own use, it is their personal property. The team has no claim on it, and they may take it wherever they go."
+      },
+      {
+        "type": "heading",
+        "value": "3. Contributions Are Not Refundable"
+      },
+      {
+        "type": "paragraph",
+        "value": "Money given towards a team purchase is a contribution to the team, not an investment or ownership share."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Contributions are not refunded when a player leaves the team, for any reason.",
+          "This has always been the practice. Several players, including the captain, have left or stepped away in the past and none asked for their contribution back.",
+          "If refunds were allowed, the team would owe money to every past player, and the current captain would have to pay for everything ever bought. That is not workable for an informal team like ours."
+        ]
+      },
+      {
+        "type": "heading",
+        "value": "4. Who Looks After Team Assets"
+      },
+      {
+        "type": "paragraph",
+        "value": "As we do not have a formal committee, the current captain is the custodian of team assets. The captain decides where items are kept and who uses them, and stays accountable to the team for them."
+      },
+      {
+        "type": "paragraph",
+        "value": "Any player holding a team item is looking after it on behalf of the team, and should return it or pass it on when asked."
+      },
+      {
+        "type": "heading",
+        "value": "5. Using Team Equipment"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Current players have equal rights to use team equipment for Blasters of Bharat matches and practice.",
+          "Former players (including those now playing for another team) may borrow team equipment with the captain's permission, as a friendly gesture.",
+          "If a Blasters of Bharat match clashes with another team's match, Blasters of Bharat gets priority.",
+          "Players who regularly play for another team are encouraged to arrange their own equipment for those matches, so that clashes do not arise."
+        ]
+      },
+      {
+        "type": "heading",
+        "value": "6. Leaving the Team"
+      },
+      {
+        "type": "paragraph",
+        "value": "When a player leaves the team:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Any team items they hold should be returned or handed over when the captain asks.",
+          "Their past contributions stay with the team (see Section 3).",
+          "They remain welcome to borrow equipment with permission, as in Section 5."
+        ]
+      },
+      {
+        "type": "heading",
+        "value": "7. Damage or Loss"
+      },
+      {
+        "type": "paragraph",
+        "value": "If a team item is damaged or lost through normal play, the team bears it. If it is lost or badly damaged through carelessness, the player responsible is expected to repair or replace it."
+      },
+      {
+        "type": "heading",
+        "value": "8. New Purchases"
+      },
+      {
+        "type": "paragraph",
+        "value": "Before collecting money for a new team item, the captain will share what is being bought, the cost, and who is contributing, so that everyone agrees in advance that it will be a team asset."
+      },
+      {
+        "type": "heading",
+        "value": "9. Changes to This Policy"
+      },
+      {
+        "type": "paragraph",
+        "value": "The policy may be updated by agreement among current team members. Any update will be published on this page with a new date."
+      },
+      {
+        "type": "heading",
+        "value": "In Short (Saral Shabdon Mein)"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Team ke paise se liya gaya saamaan team ka hai, kisi ek ka nahi.",
+          "Team chhodne par diya hua paisa wapas nahi milta. Ye sab par barabar lagu hai.",
+          "Jo chhod chuke hain, wo captain se poochh kar saamaan use kar sakte hain.",
+          "Match clash ho to Blasters of Bharat ko priority milegi.",
+          "Apne paise se apne liye liya saamaan personal hai."
+        ]
+      },
+      {
+        "type": "heading",
+        "value": "Respect for the Game"
+      },
+      {
+        "type": "paragraph",
+        "value": "These rules are not aimed at anyone. They exist so that we can spend our weekends playing cricket rather than arguing about kit. Every player, past or present, who helped build this team is appreciated, and the door stays open."
+      },
+      {
+        "type": "paragraph",
+        "value": "— BOB Admin Team"
+      }
+    ]
+  },
+  {
     "id": 12,
     "slug": "official-clarification-blasters-of-bharat-vs-the-boss-match",
     "title": "Official Clarification Regarding the Match Between Blasters of Bharat and The Boss",
