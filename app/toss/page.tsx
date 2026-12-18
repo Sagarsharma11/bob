@@ -2,6 +2,10 @@
 
 import { useState, useCallback } from 'react';
 import Container from '@/components/Container';
+import PageHeader from '@/components/PageHeader';
+import Image from 'next/image';
+import { GiCricketBat } from 'react-icons/gi';
+import { LuCoins, LuHistory, LuLoaderCircle } from 'react-icons/lu';
 
 type TossResult = 'heads' | 'tails';
 
@@ -39,15 +43,12 @@ export default function TossPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="bg-gradient-to-r from-orange-500 to-blue-600 text-white py-12">
-        <Container>
-          <h1 className="text-5xl font-bold mb-4 text-center">🪙 Coin Toss</h1>
-          <p className="text-lg opacity-90 text-center">
-            Toss the coin before your match — Heads or Tails?
-          </p>
-        </Container>
-      </section>
+      <PageHeader
+        align="center"
+        eyebrow="Before the first ball"
+        title="Coin Toss"
+        description="Settle it fairly before every match. Heads or tails?"
+      />
 
       <section className="py-12">
         <Container>
@@ -80,8 +81,8 @@ export default function TossPage() {
                     }}
                   >
                     <div className="text-center">
-                      <div className="text-6xl mb-1">🦁</div>
-                      <div className="text-amber-900 font-black text-lg tracking-wider">HEADS</div>
+                      <Image src="/images/BOB.png" alt="" width={88} height={88} className="mx-auto mb-1 h-[88px] w-[88px] rounded-full ring-4 ring-amber-900/20" />
+                      <div className="font-display text-2xl tracking-widest text-amber-950">HEADS</div>
                     </div>
                   </div>
 
@@ -91,33 +92,33 @@ export default function TossPage() {
                     style={{
                       backfaceVisibility: 'hidden',
                       transform: 'rotateY(180deg)',
-                      background: 'linear-gradient(145deg, #60a5fa, #3b82f6, #2563eb)',
-                      boxShadow: '0 8px 32px rgba(59, 130, 246, 0.4), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)',
-                      border: '4px solid #1d4ed8',
+                      background: 'linear-gradient(145deg, #364474, #18213d, #0e1529)',
+                      boxShadow: '0 8px 32px rgba(14, 21, 41, 0.45), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)',
+                      border: '4px solid #f97316',
                     }}
                   >
                     <div className="text-center">
-                      <div className="text-6xl mb-1">🏏</div>
-                      <div className="text-blue-100 font-black text-lg tracking-wider">TAILS</div>
+                      <GiCricketBat aria-hidden className="mx-auto mb-2 h-20 w-20 text-white drop-shadow" />
+                      <div className="font-display text-2xl tracking-widest text-white">TAILS</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Result Display */}
-              <div className="h-16 flex items-center justify-center mb-6">
+              <div className="mb-6 flex h-16 items-center justify-center" aria-live="polite">
                 {isFlipping ? (
-                  <p className="text-2xl font-bold text-gray-500 dark:text-gray-400 animate-pulse">
+                  <p className="animate-pulse font-display text-3xl tracking-wider text-slate-400">
                     Flipping...
                   </p>
                 ) : result ? (
                   <div className="text-center animate-bounce-in">
-                    <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-blue-600">
-                      {result === 'heads' ? '🦁 HEADS!' : '🏏 TAILS!'}
+                    <p className="font-display text-6xl tracking-wider text-ink-900 dark:text-white">
+                      It&apos;s <span className="text-brand-500">{result === 'heads' ? 'Heads' : 'Tails'}!</span>
                     </p>
                   </div>
                 ) : (
-                  <p className="text-xl text-gray-400 dark:text-gray-500">
+                  <p className="text-lg text-slate-500 dark:text-slate-400">
                     Tap the button to toss!
                   </p>
                 )}
@@ -127,55 +128,57 @@ export default function TossPage() {
               <button
                 onClick={flipCoin}
                 disabled={isFlipping}
-                className={`px-10 py-4 text-xl font-bold rounded-2xl text-white transition-all duration-300 transform ${
-                  isFlipping
-                    ? 'bg-gray-400 cursor-not-allowed scale-95'
-                    : 'bg-gradient-to-r from-orange-500 to-blue-600 hover:from-blue-600 hover:to-orange-500 hover:scale-110 hover:shadow-2xl hover:shadow-orange-500/40 active:scale-95'
-                }`}
+                className="btn-primary !px-10 !py-4 !text-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               >
-                {isFlipping ? '🪙 Tossing...' : '🪙 Toss the Coin!'}
+                {isFlipping ? (
+                  <>
+                    <LuLoaderCircle aria-hidden className="h-5 w-5 animate-spin" /> Tossing...
+                  </>
+                ) : (
+                  <>
+                    <LuCoins aria-hidden className="h-5 w-5" /> Toss the coin
+                  </>
+                )}
               </button>
             </div>
 
-            {/* Stats Cards */}
+            {/* Stats */}
             {history.length > 0 && (
-              <div className="grid grid-cols-3 gap-4 mb-10">
-                <div className="bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/40 dark:to-amber-800/40 border-2 border-amber-400 dark:border-amber-600 rounded-2xl p-5 text-center hover:scale-105 transition-transform duration-300">
-                  <div className="text-4xl font-black text-amber-600 dark:text-amber-400">{headsCount}</div>
-                  <div className="text-sm font-bold text-amber-700 dark:text-amber-300 mt-1">🦁 Heads</div>
-                </div>
-                <div className="bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/40 dark:to-blue-800/40 border-2 border-blue-400 dark:border-blue-600 rounded-2xl p-5 text-center hover:scale-105 transition-transform duration-300">
-                  <div className="text-4xl font-black text-blue-600 dark:text-blue-400">{tailsCount}</div>
-                  <div className="text-sm font-bold text-blue-700 dark:text-blue-300 mt-1">🏏 Tails</div>
-                </div>
-                <div className="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800/40 dark:to-gray-700/40 border-2 border-gray-400 dark:border-gray-600 rounded-2xl p-5 text-center hover:scale-105 transition-transform duration-300">
-                  <div className="text-4xl font-black text-gray-600 dark:text-gray-400">{history.length}</div>
-                  <div className="text-sm font-bold text-gray-700 dark:text-gray-300 mt-1">Total</div>
-                </div>
+              <div className="mb-8 grid grid-cols-3 gap-3 sm:gap-4">
+                {[
+                  { label: 'Heads', value: headsCount, tone: 'text-amber-500' },
+                  { label: 'Tails', value: tailsCount, tone: 'text-brand-500' },
+                  { label: 'Total', value: history.length, tone: 'text-ink-900 dark:text-white' },
+                ].map((s) => (
+                  <div key={s.label} className="card p-5 text-center">
+                    <div className={`font-display text-5xl leading-none ${s.tone}`}>{s.value}</div>
+                    <div className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{s.label}</div>
+                  </div>
+                ))}
               </div>
             )}
 
-            {/* Toss History */}
+            {/* History */}
             {history.length > 0 && (
-              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 p-6">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                  📜 Toss History
-                  <span className="text-sm font-normal text-gray-500">(last 20)</span>
+              <div className="card p-6">
+                <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink-900 dark:text-white">
+                  <LuHistory aria-hidden className="h-5 w-5 text-brand-500" />
+                  Toss history
+                  <span className="text-sm font-normal text-slate-500">(last 20)</span>
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {history.map((record, i) => (
-                    <div
+                  {history.map((record) => (
+                    <span
                       key={record.id}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold transition-all duration-300 ${
+                      title={record.result === 'heads' ? 'Heads' : 'Tails'}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${
                         record.result === 'heads'
-                          ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700'
-                          : 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-300 dark:border-blue-700'
+                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'
+                          : 'bg-ink-100 text-ink-800 dark:bg-white/10 dark:text-slate-200'
                       }`}
-                      style={{ animationDelay: `${i * 50}ms` }}
                     >
-                      <span>{record.result === 'heads' ? '🦁' : '🏏'}</span>
-                      <span>{record.result === 'heads' ? 'H' : 'T'}</span>
-                    </div>
+                      {record.result === 'heads' ? 'H' : 'T'}
+                    </span>
                   ))}
                 </div>
               </div>

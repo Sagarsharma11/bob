@@ -2,11 +2,13 @@ import Container from '@/components/Container';
 import ContentRenderer from '@/components/ContentRenderer';
 import BlogCard from '@/components/BlogCard';
 import ShareButtons from '@/components/ShareButtons';
+import TableOfContents, { type TocItem } from '@/components/TableOfContents';
 import { getBlogBySlug, getRelatedBlogs, getAllBlogs } from '@/lib/blogUtils';
-import { formatDate } from '@/lib/utils';
+import { formatDate, headingId, splitNumbered } from '@/lib/utils';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { LuArrowLeft, LuCalendar, LuChevronRight, LuClock } from 'react-icons/lu';
 
 interface BlogDetailPageProps {
   params: {
@@ -38,6 +40,15 @@ export function generateMetadata({ params }: BlogDetailPageProps): Metadata {
   };
 }
 
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+}
+
 export default function BlogDetailPage({ params }: BlogDetailPageProps) {
   const blog = getBlogBySlug(params.slug);
 
@@ -47,115 +58,152 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   const relatedBlogs = getRelatedBlogs(params.slug, 3);
 
+  // A table of contents helps on long, sectioned posts
+  const toc: TocItem[] = blog.content
+    .filter((b) => b.type === 'heading' && b.value)
+    .map((b) => ({ id: headingId(b.value!), ...splitNumbered(b.value!) }));
+  const showToc = toc.length >= 4;
+
   return (
     <div>
-      {/* Hero Section with Cover Image */}
-      <div className="bg-gradient-to-br from-orange-500 to-blue-600 text-white py-16">
+      {/* Header */}
+      <header className="hero-band">
         <Container>
-          <Link
-            href="/blog"
-            className="inline-flex items-center text-white hover:text-gray-200 mb-6 transition-colors"
-          >
-            ← Back to Blogs
-          </Link>
+          <div className="max-w-4xl py-12 sm:py-16">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-400 animate-fade-up">
+              <Link href="/" className="transition-colors hover:text-white">
+                Home
+              </Link>
+              <LuChevronRight aria-hidden className="h-3.5 w-3.5" />
+              <Link href="/blog" className="transition-colors hover:text-white">
+                Blogs
+              </Link>
+            </nav>
 
-          <h1 className="text-5xl font-bold mb-4">{blog.title}</h1>
+            <div className="mt-6 flex flex-wrap gap-2 animate-fade-up [animation-delay:40ms]">
+              {blog.tags.slice(0, 3).map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/blog?tag=${encodeURIComponent(tag)}`}
+                  className="rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300 transition-colors hover:bg-brand-500 hover:text-white"
+                >
+                  {tag}
+                </Link>
+              ))}
+            </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <span className="text-lg font-semibold">{blog.author}</span>
-              <span className="text-sm opacity-75">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-white animate-fade-up [animation-delay:80ms] sm:text-5xl md:text-[56px]">
+              {blog.title}
+            </h1>
+
+            {blog.description && (
+              <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-300 animate-fade-up [animation-delay:120ms] sm:text-xl">
+                {blog.description}
+              </p>
+            )}
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300 animate-fade-up [animation-delay:160ms]">
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-white">
+                  {initials(blog.author)}
+                </span>
+                <span className="font-semibold text-white">{blog.author}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <LuCalendar aria-hidden className="h-4 w-4 text-brand-400" />
                 {formatDate(blog.date)}
               </span>
+              {blog.readTime && (
+                <span className="inline-flex items-center gap-1.5">
+                  <LuClock aria-hidden className="h-4 w-4 text-brand-400" />
+                  {blog.readTime} min read
+                </span>
+              )}
             </div>
-            {blog.readTime && (
-              <span className="text-sm opacity-75">
-                {blog.readTime} min read
-              </span>
-            )}
           </div>
         </Container>
-      </div>
+      </header>
 
-      {/* Main Content */}
-      <section className="py-12">
+      {/* Body */}
+      <section className="py-12 sm:py-16">
         <Container>
-          <div className="max-w-3xl mx-auto">
-            {/* Tags */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-8 border-b border-gray-200 dark:border-gray-700">
-              <div className="flex flex-wrap gap-2">
-                {blog.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    href={`/blog?tag=${tag}`}
-                    className="inline-block px-4 py-2 bg-orange-500 hover:bg-blue-600 text-white rounded-full font-semibold text-sm transition-colors"
-                  >
-                    {tag}
-                  </Link>
-                ))}
-              </div>
-              <ShareButtons title={blog.title} slug={blog.slug} />
-            </div>
+          <div
+            className={
+              showToc
+                ? 'grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14'
+                : 'mx-auto max-w-3xl'
+            }
+          >
+            <article className="min-w-0">
+              {showToc && (
+                <div className="mb-10 lg:hidden">
+                  <TableOfContents items={toc} />
+                </div>
+              )}
 
-            {/* Cover Image */}
-            {blog.coverImage && blog.coverImageInsideBlog && (
-              <div className="mb-10 w-full flex justify-center">
+              {blog.coverImage && blog.coverImageInsideBlog && (
                 <img
                   src={blog.coverImage}
-                  alt={blog.title}
-                  className="rounded-xl shadow-lg max-w-full h-auto max-h-[500px] py-4 object-cover"
+                  alt=""
+                  className="mb-10 max-h-[520px] w-full rounded-2xl object-cover shadow-lg"
                 />
-              </div>
-            )}
+              )}
 
-            {/* Content */}
-            <ContentRenderer content={blog.content} />
+              <ContentRenderer content={blog.content} />
 
-            {/* Footer */}
-            <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <div className="mb-6 sm:mb-0">
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">
-                    Written by
-                  </p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">
-                    {blog.author}
-                  </p>
+              {/* Post footer */}
+              <div className="card mt-14 flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 font-bold text-white">
+                    {initials(blog.author)}
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Written by</p>
+                    <p className="text-lg font-bold text-ink-900 dark:text-white">{blog.author}</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">{formatDate(blog.date)}</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">
-                    Published on
-                  </p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white">
-                    {formatDate(blog.date)}
-                  </p>
-                </div>
-              </div>
-
-              {/* Share Section */}
-              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">Enjoyed this article? Share it with your friends!</p>
                 <ShareButtons title={blog.title} slug={blog.slug} />
               </div>
-            </div>
+
+              <Link
+                href="/blog"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
+              >
+                <LuArrowLeft aria-hidden className="h-4 w-4" />
+                Back to all blogs
+              </Link>
+            </article>
+
+            {showToc && (
+              <aside className="hidden lg:block">
+                <div className="sticky top-28 space-y-6">
+                  <TableOfContents items={toc} />
+                  <div className="card p-5">
+                    <ShareButtons title={blog.title} slug={blog.slug} />
+                  </div>
+                </div>
+              </aside>
+            )}
           </div>
         </Container>
       </section>
 
-      {/* Related Blogs */}
+      {/* Related */}
       {relatedBlogs.length > 0 && (
-        <section className="py-12 bg-gray-100 dark:bg-gray-900">
+        <section className="border-t border-slate-200 bg-white py-16 dark:border-white/10 dark:bg-ink-900/40">
           <Container>
-            <div className="mb-12">
-              <h2 className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">
-                Related Articles
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                You might also be interested in these posts
-              </p>
+            <div className="mb-10 flex items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Keep reading</p>
+                <h2 className="section-title mt-2">Related articles</h2>
+              </div>
+              <Link href="/blog" className="btn-outline hidden sm:inline-flex">
+                All blogs
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {relatedBlogs.map((relatedBlog) => (
                 <BlogCard key={relatedBlog.id} blog={relatedBlog} />
               ))}

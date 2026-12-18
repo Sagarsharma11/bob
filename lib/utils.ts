@@ -21,3 +21,18 @@ export function truncateText(text: string, length: number): string {
   if (text.length <= length) return text;
   return text.slice(0, length) + '...';
 }
+
+/** Stable id for a heading, shared with the table of contents */
+export function headingId(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Splits "3. Some title" into its number and title */
+export function splitNumbered(text: string): { num: string | null; title: string } {
+  const m = text.match(/^(\d+)\.\s+(.*)$/);
+  return m ? { num: m[1], title: m[2] } : { num: null, title: text };
+}

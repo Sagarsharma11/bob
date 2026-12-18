@@ -8,12 +8,44 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Impact", "sans-serif"],
+      },
       colors: {
         primary: "#10b981",
         secondary: "#059669",
         dark: "#0f172a",
         light: "#f8fafc",
+        // Team saffron: main accent for CTAs, highlights and active states
+        brand: {
+          50: "#fff7ed",
+          100: "#ffedd5",
+          200: "#fed7aa",
+          300: "#fdba74",
+          400: "#fb923c",
+          500: "#f97316",
+          600: "#ea580c",
+          700: "#c2410c",
+          800: "#9a3412",
+          900: "#7c2d12",
+        },
+        // Deep navy: hero bands, footer and dark surfaces
+        ink: {
+          50: "#f4f6fb",
+          100: "#e6eaf4",
+          200: "#c9d1e6",
+          300: "#9eabcf",
+          400: "#6c7cae",
+          500: "#4a5a8f",
+          600: "#364474",
+          700: "#283459",
+          800: "#18213d",
+          900: "#0e1529",
+          950: "#080d1b",
+        },
         accent: {
+          DEFAULT: "#f97316",
           50: "#fff8f0",
           100: "#ffeee0",
           200: "#ffd4b3",
@@ -37,6 +69,25 @@ const config: Config = {
           800: "#2e4299",
           900: "#273581",
         },
+      },
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "pop-in": {
+          from: { opacity: "0", transform: "translateY(-6px) scale(0.97)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-in": "fade-in 0.3s ease-out both",
+        "pop-in": "pop-in 0.18s ease-out both",
       },
     },
   },

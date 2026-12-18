@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Container from "@/components/Container";
+import { LuHandshake, LuTrophy } from 'react-icons/lu';
 
 const WHATSAPP_NUMBER = "917366986973"; 
 
@@ -41,25 +42,27 @@ export default function JoinPage() {
   };
 
   return (
-    <div className="py-16 bg-gray-50 dark:bg-gray-950 min-h-[75vh]">
+    <div className="min-h-[75vh] py-12 sm:py-16">
       <Container>
-        <div className="max-w-5xl rounded-md mx-auto bg-white dark:bg-gray-900 rounded-4xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-800 grid grid-cols-1 md:grid-cols-5">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-ink-900/10 dark:border-white/10 dark:bg-ink-900 md:grid-cols-5">
           
           {/* Image Section */}
           <div className="relative h-64 md:h-auto md:col-span-2">
             <Image
               src="/images/bob_turnament2.jpeg"
-              alt="Blasters of Bharat Tournament"
+              alt="Blasters of Bharat at a tournament"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 40vw"
               priority
             />
             {/* Gradient Overlay for Text Visibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent flex flex-col justify-end p-8">
-              <span className="text-4xl mb-4 shadow-sm">🏆</span>
-              <h2 className="text-2xl font-bold text-white mb-2 leading-tight shadow-sm">Play with passion.</h2>
-              <p className="text-gray-200 text-sm leading-relaxed max-w-sm font-medium">
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/50 to-transparent flex flex-col justify-end p-8">
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">
+                <LuTrophy aria-hidden className="h-6 w-6" />
+              </span>
+              <h2 className="mb-2 font-display text-4xl text-white">Play with passion.</h2>
+              <p className="max-w-sm text-sm font-medium leading-relaxed text-slate-200">
                 Join a community of weekend warriors playing competitive cricket across Bangalore grounds.
               </p>
             </div>
@@ -67,24 +70,23 @@ export default function JoinPage() {
 
           {/* Form Section */}
           <div className="md:col-span-3 flex flex-col">
-            <div className="bg-gradient-to-r from-orange-500 to-blue-600 p-8 pb-10 text-white text-center relative overflow-hidden">
+            <div className="hero-band p-8 pb-10 text-center">
               {/* Decorative elements behind text */}
-              <div className="absolute inset-0 bg-[url('/images/noise.png')] opacity-10 mix-blend-overlay"></div>
               
               <div className="relative z-10">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-md border border-white/30 shadow-xl">
-                  <span className="text-3xl">🤝</span>
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-brand-400 backdrop-blur-md">
+                  <LuHandshake aria-hidden className="h-7 w-7" />
                 </div>
-                <h1 className="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">Join Our Team</h1>
-                <p className="text-orange-50 dark:text-gray-100 font-medium max-w-md mx-auto leading-relaxed text-sm md:text-base">
+                <h1 className="mb-3 font-display text-5xl text-white md:text-6xl">Join Our Team</h1>
+                <p className="mx-auto max-w-md text-sm font-medium leading-relaxed text-slate-300 md:text-base">
                   Ready to step onto the pitch? Fill out the form below and we'll connect on WhatsApp.
                 </p>
               </div>
             </div>
           
-          <form onSubmit={handleSubmit} className="p-8 space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
             <div className="space-y-1.5">
-              <label htmlFor="name" className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <label htmlFor="name" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Full Name *
               </label>
               <input
@@ -94,13 +96,13 @@ export default function JoinPage() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all placeholder-gray-400"
+                className="w-full px-4 py-3 rounded-xl min-h-[48px] border border-slate-200 bg-slate-50 text-base text-ink-900 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-ink-950 dark:text-slate-100 outline-none transition-all placeholder-slate-400"
                 placeholder="e.g. Virat Kohli"
               />
             </div>
             
             <div className="space-y-1.5">
-              <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Phone Number *
               </label>
               <input
@@ -110,13 +112,13 @@ export default function JoinPage() {
                 required
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all placeholder-gray-400"
+                className="w-full px-4 py-3 rounded-xl min-h-[48px] border border-slate-200 bg-slate-50 text-base text-ink-900 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-ink-950 dark:text-slate-100 outline-none transition-all placeholder-slate-400"
                 placeholder="WhatsApp Number"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="role" className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <label htmlFor="role" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Playing Role *
               </label>
               <div className="relative">
@@ -125,7 +127,7 @@ export default function JoinPage() {
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all appearance-none cursor-pointer"
+                  className="w-full px-4 py-3 rounded-xl min-h-[48px] border border-slate-200 bg-slate-50 text-base text-ink-900 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-ink-950 dark:text-slate-100 outline-none transition-all appearance-none cursor-pointer"
                 >
                   <option value="Batsman">Batsman</option>
                   <option value="Bowler">Bowler</option>
@@ -141,7 +143,7 @@ export default function JoinPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="message" className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+              <label htmlFor="message" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Experience / Message
               </label>
               <textarea
@@ -150,7 +152,7 @@ export default function JoinPage() {
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all resize-none placeholder-gray-400"
+                className="w-full px-4 py-3 rounded-xl min-h-[48px] border border-slate-200 bg-slate-50 text-base text-ink-900 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-ink-950 dark:text-slate-100 outline-none transition-all resize-none placeholder-slate-400"
                 placeholder="Tell us a bit about your cricket experience..."
               ></textarea>
             </div>
@@ -158,7 +160,7 @@ export default function JoinPage() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-xl shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 group"
+                className="min-h-[52px] w-full cursor-pointer py-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-xl shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 group"
               >
                 <svg 
                   viewBox="0 0 24 24" 

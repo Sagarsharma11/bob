@@ -2,6 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import captainsData from '../../data/captains.json';
+import type { IconType } from 'react-icons';
+import { GiCricketBat } from 'react-icons/gi';
+import { LuAward, LuChartColumn, LuCrown, LuMedal, LuPercent, LuStar, LuTrophy } from 'react-icons/lu';
+import PageHeader from '@/components/PageHeader';
 
 type SortKey = 'leadershipRating' | 'winPercentage' | 'matchesPlayed' | 'wins';
 
@@ -19,21 +23,21 @@ const rankColors = [
     badge: 'from-yellow-300 via-yellow-400 to-amber-500',
     border: 'from-yellow-400 via-amber-400 to-yellow-600',
     glow: 'shadow-yellow-400/30',
-    icon: '👑',
+    icon: LuCrown as IconType,
     label: 'Champion Leader',
   },
   {
-    badge: 'from-gray-300 via-slate-300 to-gray-400',
-    border: 'from-gray-300 via-slate-400 to-gray-500',
+    badge: 'from-slate-300 via-slate-300 to-slate-400',
+    border: 'from-slate-300 via-slate-400 to-slate-500',
     glow: 'shadow-slate-400/20',
-    icon: '🥈',
+    icon: LuMedal as IconType,
     label: 'Vice Captain',
   },
   {
     badge: 'from-amber-600 via-orange-700 to-amber-800',
     border: 'from-amber-600 via-orange-600 to-amber-700',
     glow: 'shadow-amber-600/20',
-    icon: '🥉',
+    icon: LuAward as IconType,
     label: 'Rising Star',
   },
 ];
@@ -60,7 +64,7 @@ function CircularProgress({ value, max, size = 80, strokeWidth = 6, color }: {
           fill="transparent"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          className="text-gray-200 dark:text-gray-700"
+          className="text-slate-200 dark:text-slate-700"
         />
         <circle
           cx={size / 2}
@@ -76,7 +80,7 @@ function CircularProgress({ value, max, size = 80, strokeWidth = 6, color }: {
           style={{ strokeDashoffset }}
         />
       </svg>
-      <span className="absolute text-sm font-bold text-gray-800 dark:text-gray-200">
+      <span className="absolute text-sm font-bold text-slate-800 dark:text-slate-200">
         {value.toFixed(value % 1 === 0 ? 0 : 1)}
       </span>
     </div>
@@ -88,10 +92,10 @@ function StatBar({ label, value, max, color }: { label: string; value: number; m
   return (
     <div className="space-y-1">
       <div className="flex justify-between text-xs font-medium">
-        <span className="text-gray-500 dark:text-gray-400">{label}</span>
-        <span className="text-gray-700 dark:text-gray-300">{value}</span>
+        <span className="text-slate-500 dark:text-slate-400">{label}</span>
+        <span className="text-slate-700 dark:text-slate-300">{value}</span>
       </div>
-      <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+      <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-1000 ease-out"
           style={{ width: `${pct}%`, background: color }}
@@ -120,45 +124,46 @@ export default function CaptainsCorner() {
   const maxWins = Math.max(...sorted.map(c => c.wins));
   const maxLosses = Math.max(...sorted.map(c => c.losses));
 
-  const sortOptions: { key: SortKey; label: string; icon: string }[] = [
-    { key: 'leadershipRating', label: 'Leadership', icon: '⭐' },
-    { key: 'winPercentage', label: 'Win %', icon: '📊' },
-    { key: 'matchesPlayed', label: 'Matches', icon: '🏏' },
-    { key: 'wins', label: 'Wins', icon: '🏆' },
+  const sortOptions: { key: SortKey; label: string; icon: IconType }[] = [
+    { key: 'leadershipRating', label: 'Leadership', icon: LuStar },
+    { key: 'winPercentage', label: 'Win %', icon: LuPercent },
+    { key: 'matchesPlayed', label: 'Matches', icon: GiCricketBat },
+    { key: 'wins', label: 'Wins', icon: LuTrophy },
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50/30 to-blue-50/30 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 py-10 px-4 sm:px-6">
-      {/* Hero Header */}
-      <div className="max-w-5xl mx-auto text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-semibold mb-4">
-          <span className="text-lg">👑</span> Captains Corner
-        </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-red-500 to-blue-600 mb-3 leading-tight">
-          Leadership Hall of Fame
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto text-base sm:text-lg">
-          Celebrating every captain who has led Blasters of Bharat. Ranked by performance, driven by passion.
-        </p>
-      </div>
+    <div className="min-h-screen">
+      <PageHeader
+        align="center"
+        eyebrow={
+          <>
+            <LuCrown aria-hidden className="h-3.5 w-3.5" /> Captains Corner
+          </>
+        }
+        title="Leadership Hall of Fame"
+        description="Celebrating every captain who has led Blasters of Bharat. Ranked by performance, driven by passion."
+      />
 
+      <div className="px-4 py-12 sm:px-6">
       {/* Sort Controls */}
       <div className="max-w-5xl mx-auto mb-8">
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="text-sm font-medium text-gray-500 dark:text-gray-400 mr-1">Rank by:</span>
-          {sortOptions.map(opt => (
+          <span className="mr-1 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Rank by</span>
+          {sortOptions.map(({ icon: OptIcon, ...opt }) => (
             <button
               key={opt.key}
+              type="button"
               onClick={() => setSortBy(opt.key)}
+              aria-pressed={sortBy === opt.key}
               className={`
-                flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
+                flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200
                 ${sortBy === opt.key
-                  ? 'bg-gradient-to-r from-orange-500 to-blue-600 text-white shadow-lg shadow-orange-500/25 scale-105'
-                  : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-orange-300 dark:hover:border-orange-600 hover:shadow-md'
+                  ? 'border-brand-500 bg-brand-500 text-white shadow-md shadow-brand-500/25'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-ink-900 dark:text-slate-300'
                 }
               `}
             >
-              <span>{opt.icon}</span>
+              <OptIcon aria-hidden className="h-4 w-4" />
               {opt.label}
             </button>
           ))}
@@ -169,6 +174,7 @@ export default function CaptainsCorner() {
       <div className="max-w-5xl mx-auto space-y-5">
         {sorted.map((captain, index) => {
           const rankStyle = rankColors[index] || null;
+          const RankIcon = rankStyle?.icon;
           const isTop3 = index < 3;
 
           return (
@@ -185,11 +191,11 @@ export default function CaptainsCorner() {
               {/* Gradient border for top 3 */}
               {isTop3 && (
                 <div className={`absolute inset-0 bg-gradient-to-r ${rankStyle?.border} rounded-2xl p-[2px] -z-0`}>
-                  <div className="w-full h-full bg-white dark:bg-gray-900 rounded-2xl" />
+                  <div className="h-full w-full rounded-2xl bg-white dark:bg-ink-900" />
                 </div>
               )}
 
-              <div className={`relative z-10 p-5 sm:p-6 rounded-2xl ${!isTop3 ? 'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700' : ''}`}>
+              <div className={`relative z-10 p-5 sm:p-6 rounded-2xl ${!isTop3 ? 'bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/10' : ''}`}>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   {/* Rank Badge */}
                   <div className="flex items-center gap-4 w-full sm:w-auto">
@@ -198,11 +204,11 @@ export default function CaptainsCorner() {
                         flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center text-xl font-black
                         ${isTop3
                           ? `bg-gradient-to-br ${rankStyle?.badge} text-white shadow-lg`
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
+                          : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10'
                         }
                       `}
                     >
-                      {isTop3 ? rankStyle?.icon : `#${index + 1}`}
+                      {isTop3 && RankIcon ? <RankIcon aria-label={`Rank ${index + 1}`} className="h-7 w-7" /> : `#${index + 1}`}
                     </div>
 
                     {/* Name & Title */}
@@ -211,7 +217,7 @@ export default function CaptainsCorner() {
                         <h2 className={`text-xl sm:text-2xl font-bold truncate ${
                           index === 0
                             ? 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-amber-600'
-                            : 'text-gray-800 dark:text-white'
+                            : 'text-slate-800 dark:text-white'
                         }`}>
                           {captain.name}
                         </h2>
@@ -229,7 +235,7 @@ export default function CaptainsCorner() {
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                         {captain.matchesPlayed} match{captain.matchesPlayed !== 1 ? 'es' : ''} as captain
                       </p>
                     </div>
@@ -244,7 +250,7 @@ export default function CaptainsCorner() {
                         size={72}
                         color={captain.winPercentage >= 40 ? '#22c55e' : captain.winPercentage >= 25 ? '#f59e0b' : '#ef4444'}
                       />
-                      <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">
+                      <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 uppercase tracking-wider">
                         Win %
                       </p>
                     </div>
@@ -255,7 +261,7 @@ export default function CaptainsCorner() {
                         size={72}
                         color={captain.leadershipRating >= 4 ? '#3b82f6' : captain.leadershipRating >= 2.5 ? '#8b5cf6' : '#6b7280'}
                       />
-                      <p className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 mt-1 uppercase tracking-wider">
+                      <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 uppercase tracking-wider">
                         Rating
                       </p>
                     </div>
@@ -263,7 +269,7 @@ export default function CaptainsCorner() {
                 </div>
 
                 {/* Stats Section */}
-                <div className="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800">
+                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <StatBar label="Matches Played" value={captain.matchesPlayed} max={maxMatches} color="linear-gradient(90deg, #f97316, #fb923c)" />
                     <StatBar label="Wins" value={captain.wins} max={maxWins || 1} color="linear-gradient(90deg, #22c55e, #4ade80)" />
@@ -273,18 +279,18 @@ export default function CaptainsCorner() {
 
                 {/* Quick Stats Footer */}
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 px-3 py-1.5 rounded-lg">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg">
                     <span className="text-green-500">W</span>
-                    <span className="text-gray-700 dark:text-gray-300">{captain.wins}</span>
-                    <span className="text-gray-300 dark:text-gray-600 mx-0.5">|</span>
+                    <span className="text-slate-700 dark:text-slate-300">{captain.wins}</span>
+                    <span className="text-slate-300 dark:text-slate-600 mx-0.5">|</span>
                     <span className="text-red-500">L</span>
-                    <span className="text-gray-700 dark:text-gray-300">{captain.losses}</span>
+                    <span className="text-slate-700 dark:text-slate-300">{captain.losses}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 px-3 py-1.5 rounded-lg">
-                    📊 Win Rate: <span className={`font-bold ${captain.winPercentage >= 40 ? 'text-green-600 dark:text-green-400' : captain.winPercentage >= 25 ? 'text-amber-600 dark:text-amber-400' : 'text-red-500 dark:text-red-400'}`}>{captain.winPercentage}%</span>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg">
+                    <LuChartColumn aria-hidden className="h-3.5 w-3.5" /> Win rate: <span className={`font-bold ${captain.winPercentage >= 40 ? 'text-green-600 dark:text-green-400' : captain.winPercentage >= 25 ? 'text-amber-600 dark:text-amber-400' : 'text-red-500 dark:text-red-400'}`}>{captain.winPercentage}%</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 px-3 py-1.5 rounded-lg">
-                    ⭐ Leadership: <span className={`font-bold ${captain.leadershipRating >= 4 ? 'text-blue-600 dark:text-blue-400' : captain.leadershipRating >= 2.5 ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-gray-400'}`}>{captain.leadershipRating}/5</span>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg">
+                    <LuStar aria-hidden className="h-3.5 w-3.5" /> Leadership: <span className={`font-bold ${captain.leadershipRating >= 4 ? 'text-blue-600 dark:text-blue-400' : captain.leadershipRating >= 2.5 ? 'text-purple-600 dark:text-purple-400' : 'text-slate-600 dark:text-slate-400'}`}>{captain.leadershipRating}/5</span>
                   </div>
                 </div>
               </div>
@@ -295,29 +301,30 @@ export default function CaptainsCorner() {
 
       {/* Summary Footer */}
       <div className="max-w-5xl mx-auto mt-12 text-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-6 px-8 py-4 rounded-2xl bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+        <div className="card inline-flex flex-wrap items-center justify-center gap-8 px-10 py-6">
           <div className="text-center">
-            <p className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-blue-600">
+            <p className="font-display text-5xl leading-none text-ink-900 dark:text-white">
               {captainsData.captains.length}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Captains</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Captains</p>
           </div>
-          <div className="w-px h-8 bg-gray-200 dark:bg-gray-700 hidden sm:block" />
+          <div className="w-px h-8 bg-slate-200 dark:bg-white/10 hidden sm:block" />
           <div className="text-center">
-            <p className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600">
+            <p className="font-display text-5xl leading-none text-ink-900 dark:text-white">
               {captainsData.captains.reduce((sum, c) => sum + c.matchesPlayed, 0)}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Total Matches</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Matches</p>
           </div>
-          <div className="w-px h-8 bg-gray-200 dark:bg-gray-700 hidden sm:block" />
+          <div className="w-px h-8 bg-slate-200 dark:bg-white/10 hidden sm:block" />
           <div className="text-center">
-            <p className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-amber-600">
+            <p className="font-display text-5xl leading-none text-ink-900 dark:text-white">
               {captainsData.captains.reduce((sum, c) => sum + c.wins, 0)}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Total Wins</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Wins</p>
           </div>
         </div>
       </div>
-    </main>
+      </div>
+    </div>
   );
 }

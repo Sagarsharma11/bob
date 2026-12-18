@@ -5,6 +5,8 @@ import Container from '@/components/Container';
 import BlogCard from '@/components/BlogCard';
 import BlogFilter from '@/components/BlogFilter';
 import Pagination from '@/components/Pagination';
+import PageHeader from '@/components/PageHeader';
+import { LuSearchX } from 'react-icons/lu';
 import { getAllBlogs, searchBlogs, paginateBlogs } from '@/lib/blogUtils';
 import type { Blog } from '@/types';
 
@@ -57,58 +59,48 @@ export default function BlogListPage({
 
   return (
     <div>
-      {/* Header */}
-      <section className="bg-gradient-to-r from-orange-500 to-blue-600 text-white py-12">
-        <Container>
-          <h1 className="text-5xl font-bold mb-4">Our Blogs</h1>
-          <p className="text-lg opacity-90">
-            Explore our extensive collection of cricket articles, tips, and analysis
-          </p>
-        </Container>
-      </section>
+      <PageHeader
+        eyebrow="The Dressing Room"
+        title="Stories from the ground"
+        description="Match reports, stats, team news and everything else from our weekends on the field."
+      />
 
-      {/* Content */}
       <section className="py-12">
         <Container>
-          {/* Filter Section */}
-          <BlogFilter onSearch={handleSearch} onTagFilter={handleTagFilter} />
-
-          {/* Results Info */}
-          <div className="mb-8">
-            <p className="text-gray-600 dark:text-gray-400">
-              Found {filteredBlogs.length} article
-              {filteredBlogs.length !== 1 ? 's' : ''}
-              {searchQuery && ` for "${searchQuery}"`}
-              {selectedTag && ` tagged with "${selectedTag}"`}
-            </p>
+          <div className="-mt-20 relative z-10">
+            <BlogFilter
+              onSearch={handleSearch}
+              onTagFilter={handleTagFilter}
+              initialQuery={searchQuery}
+              initialTag={selectedTag}
+            />
           </div>
 
-          {/* No Results */}
+          <p className="mb-6 text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+            Showing <span className="font-bold text-ink-900 dark:text-white">{filteredBlogs.length}</span> article
+            {filteredBlogs.length !== 1 ? 's' : ''}
+            {searchQuery && <> for &ldquo;{searchQuery}&rdquo;</>}
+            {selectedTag && <> tagged &ldquo;{selectedTag}&rdquo;</>}
+          </p>
+
           {paginatedBlogs.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-2xl font-semibold text-gray-600 dark:text-gray-400 mb-4">
-                No blogs found
-              </p>
-              <p className="text-gray-500 dark:text-gray-500">
-                Try adjusting your search or filter criteria
-              </p>
+            <div className="card flex flex-col items-center px-6 py-16 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                <LuSearchX aria-hidden className="h-7 w-7" />
+              </span>
+              <p className="mt-4 text-xl font-bold text-ink-900 dark:text-white">No blogs found</p>
+              <p className="mt-1 text-slate-500 dark:text-slate-400">Try another word or clear the tag filter.</p>
             </div>
           ) : (
             <>
-              {/* Blog Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                 {paginatedBlogs.map((blog) => (
                   <BlogCard key={blog.id} blog={blog} />
                 ))}
               </div>
 
-              {/* Pagination */}
               {totalPages > 1 && (
-                <Pagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={setCurrentPage}
-                />
+                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
               )}
             </>
           )}

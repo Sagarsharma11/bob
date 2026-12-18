@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Bebas_Neue, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+
+const display = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 // export const metadata: Metadata = {
 //   title: 'Blasters of Bharat - Cricket Blog',
@@ -76,8 +90,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable}`}
+    >
+      <head>
+        {/* Apply the saved theme before paint so the page does not flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var d=localStorage.getItem('darkMode');if(d==='true'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="bg-slate-50 text-ink-900 transition-colors duration-300 dark:bg-ink-950 dark:text-slate-100">
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

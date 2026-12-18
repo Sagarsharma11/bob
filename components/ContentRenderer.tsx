@@ -2,6 +2,7 @@
 
 import type { ContentBlock } from "@/types";
 import { useState, useEffect, useCallback } from "react";
+import { headingId, splitNumbered } from "@/lib/utils";
 
 interface ContentRendererProps {
   content: ContentBlock[];
@@ -50,6 +51,8 @@ function GalleryLightbox({
 
       {/* Close button */}
       <button
+        type="button"
+        aria-label="Close"
         onClick={onClose}
         className="absolute top-4 right-4 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-all duration-200 backdrop-blur-md border border-white/20"
       >
@@ -66,6 +69,8 @@ function GalleryLightbox({
       {/* Previous button */}
       {images.length > 1 && (
         <button
+          type="button"
+          aria-label="Previous photo"
           onClick={(e) => { e.stopPropagation(); goPrev(); }}
           className="absolute left-3 sm:left-6 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-all duration-200 backdrop-blur-md border border-white/20"
         >
@@ -90,6 +95,8 @@ function GalleryLightbox({
       {/* Next button */}
       {images.length > 1 && (
         <button
+          type="button"
+          aria-label="Next photo"
           onClick={(e) => { e.stopPropagation(); goNext(); }}
           className="absolute right-3 sm:right-6 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-all duration-200 backdrop-blur-md border border-white/20"
         >
@@ -102,13 +109,23 @@ function GalleryLightbox({
   );
 }
 
+function splitStat(item: string): [string, string] {
+  if (item.includes(':')) {
+    const [first, ...rest] = item.split(':');
+    return [first.trim(), rest.join(':').trim()];
+  }
+  if (item.includes('|')) {
+    return [item.split('|')[0].trim(), item.substring(item.indexOf('|') + 1).trim()];
+  }
+  return [item, ''];
+}
+
 export default function ContentRenderer({ content }: ContentRendererProps) {
   const [expandedCode, setExpandedCode] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
   return (
     <>
-      {/* Lightbox Modal */}
       {lightbox && (
         <GalleryLightbox
           images={lightbox.images}
@@ -117,24 +134,37 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
         />
       )}
 
-      <div className="prose prose-invert dark:prose-invert max-w-none">
+      <div className="max-w-none">
         {content.map((block, index) => {
           switch (block.type) {
-            case "heading":
+            case "heading": {
+              const text = block.value || "";
+              const { num, title } = splitNumbered(text);
               return (
-                <div key={index} className="mt-8 mb-6">
-                  <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-blue-600 to-orange-500 pb-2">
-                    {block.value}
-                  </h2>
-                  <div className="h-1 bg-gradient-to-r from-orange-500 to-blue-600 rounded-full"></div>
-                </div>
+                <h2
+                  key={index}
+                  id={headingId(text)}
+                  className="group mb-5 mt-12 flex scroll-mt-28 items-center gap-4 first:mt-0"
+                >
+                  {num ? (
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-display text-2xl text-white shadow-md shadow-brand-500/30">
+                      {num}
+                    </span>
+                  ) : (
+                    <span className="h-8 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden />
+                  )}
+                  <span className="text-2xl font-bold leading-tight tracking-tight text-ink-900 dark:text-white sm:text-[28px]">
+                    {title}
+                  </span>
+                </h2>
               );
+            }
 
             case "paragraph":
               return (
                 <p
                   key={index}
-                  className="text-gray-700 dark:text-gray-300 text-lg leading-8 mb-6"
+                  className="mb-6 text-lg leading-8 text-slate-700 dark:text-slate-300"
                 >
                   {block.value}
                 </p>
@@ -143,98 +173,93 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
             case "link":
               return (
                 <a
+                  key={index}
                   href={block.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 underline font-semibold"
+                  className="mb-6 inline-flex items-center gap-1.5 font-semibold text-brand-600 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-700 dark:text-brand-400"
                 >
                   {block.label}
+                  <svg aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
                 </a>
               );
 
-            case "list":
-              // Check if this is a stats list (contains colons or pipes)
+            case "list": {
+              // Lists whose items look like "Label: value" render as stat tiles
               const isStats = block.items?.some(
                 (item) => item.includes(":") || item.includes("|"),
               );
 
               if (isStats) {
                 return (
-                  <div key={index} className="mb-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {block.items?.map((item, itemIndex) => {
-                        const [label, value] = item.includes(":")
-                          ? (() => {
-                              const [first, ...rest] = item.split(":");
-                              return [first.trim(), rest.join(":").trim()];
-                            })()
-                          : item.includes("|")
-                            ? [
-                                item.split("|")[0].trim(),
-                                item.substring(item.indexOf("|") + 1).trim(),
-                              ]
-                            : [item, ""];
-                        return (
-                          <div
-                            key={itemIndex}
-                            className="bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900 dark:to-blue-900 border-2 border-orange-500 dark:border-orange-400 rounded-xl p-5 hover:shadow-2xl hover:shadow-orange-500/50 dark:hover:shadow-orange-500/50 transition-all duration-300 transform hover:scale-105 hover:border-blue-600"
-                          >
-                            <div className="flex flex-col items-center justify-between">
-                              <span className="text-gray-900 dark:text-white font-bold text-sm uppercase tracking-wider">
-                                {label}
-                              </span>
-                              {value && (
-                                <span className="text-2xl font-black text-white bg-gradient-to-r from-orange-500 to-blue-600 px-5 py-2 rounded-full shadow-xl shadow-orange-500/50">
-                                  {value}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+                  <div key={index} className="mb-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                    {block.items?.map((item, itemIndex) => {
+                      const [label, value] = splitStat(item);
+                      return (
+                        <div
+                          key={itemIndex}
+                          className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:border-white/10 dark:bg-ink-900 dark:hover:border-brand-500/40"
+                        >
+                          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-royal-500" aria-hidden />
+                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            {label}
+                          </p>
+                          {value && (
+                            <p className="mt-2 font-display text-4xl leading-none text-ink-900 dark:text-white sm:text-5xl">
+                              {value}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 );
               }
 
-              // Regular list rendering
               return (
-                <ul key={index} className="list-none mb-6 space-y-3">
+                <ul key={index} className="mb-8 space-y-3">
                   {block.items?.map((item, itemIndex) => (
                     <li
                       key={itemIndex}
-                      className="flex items-start text-lg leading-7 text-gray-700 dark:text-gray-300 pl-6 relative hover:text-orange-500 transition-colors duration-200"
+                      className="flex gap-3 rounded-xl border border-slate-200/70 bg-white px-4 py-3 text-[17px] leading-7 text-slate-700 shadow-sm dark:border-white/10 dark:bg-ink-900/60 dark:text-slate-300"
                     >
-                      <span className="absolute left-0 text-orange-500 font-bold text-2xl">
-                        ▸
+                      <span className="mt-[7px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-brand-500/15" aria-hidden>
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                       </span>
-                      {item}
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               );
+            }
 
             case "quote":
               return (
                 <blockquote
                   key={index}
-                  className="border-l-4 border-orange-500 pl-6 italic my-8 text-gray-700 dark:text-gray-300 bg-gradient-to-r from-orange-50 via-blue-50 to-orange-50 dark:from-orange-900 dark:via-blue-900 dark:to-orange-900 p-6 rounded-r-xl shadow-lg hover:shadow-xl transition-all duration-300 relative"
+                  className="relative my-10 overflow-hidden rounded-2xl bg-ink-950 px-8 py-7 text-xl font-medium leading-relaxed text-white shadow-lg"
                 >
-                  <span className="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-orange-500 to-blue-600 rounded-full"></span>
-                  {block.value}
+                  <span className="absolute left-0 top-0 h-full w-1.5 bg-brand-500" aria-hidden />
+                  <span className="absolute -right-2 -top-6 font-display text-[140px] leading-none text-white/5" aria-hidden>
+                    &rdquo;
+                  </span>
+                  <span className="relative">{block.value}</span>
                 </blockquote>
               );
 
             case "image":
               return (
-                <figure key={index} className="my-8">
+                <figure key={index} className="my-10">
                   <img
                     src={block.src}
-                    alt={block.alt || "Image"}
-                    className="w-full rounded-lg shadow-lg"
+                    alt={block.alt || ""}
+                    loading="lazy"
+                    className="w-full rounded-2xl shadow-lg"
                   />
                   {block.alt && (
-                    <figcaption className="text-center text-gray-600 dark:text-gray-400 mt-2">
+                    <figcaption className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
                       {block.alt}
                     </figcaption>
                   )}
@@ -243,69 +268,57 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
 
             case "code":
               return (
-                <div
-                  key={index}
-                  className="bg-gray-900 dark:bg-gray-950 rounded-lg my-6 overflow-hidden"
-                >
-                  <div className="flex items-center justify-between bg-gray-800 px-4 py-2">
-                    <span className="text-sm text-gray-400">
+                <div key={index} className="my-6 overflow-hidden rounded-2xl bg-ink-950">
+                  <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                       {block.language || "code"}
                     </span>
                     <button
-                      onClick={() =>
-                        setExpandedCode(expandedCode === index ? null : index)
-                      }
-                      className="text-xs text-primary hover:text-secondary"
+                      type="button"
+                      onClick={() => setExpandedCode(expandedCode === index ? null : index)}
+                      className="cursor-pointer text-xs font-bold text-brand-400 hover:text-brand-300"
                     >
                       {expandedCode === index ? "Collapse" : "Expand"}
                     </button>
                   </div>
                   <pre
-                    className={`p-4 overflow-x-auto ${
-                      expandedCode === index ? "" : "max-h-48"
-                    } transition-all duration-300`}
+                    className={`overflow-x-auto p-4 ${expandedCode === index ? "" : "max-h-48"} transition-all duration-300`}
                   >
-                    <code className="text-gray-100 text-sm">{block.value}</code>
+                    <code className="text-sm text-slate-100">{block.value}</code>
                   </pre>
                 </div>
               );
 
             case "gallery":
               return (
-                <div key={index} className="my-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {block.images?.map((imageUrl, imgIndex) => (
-                      <button
-                        key={imgIndex}
-                        type="button"
-                        onClick={() =>
-                          setLightbox({ images: block.images!, index: imgIndex })
-                        }
-                        className="relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 aspect-square group cursor-pointer border-0 p-0 bg-transparent"
-                      >
-                        <img
-                          src={imageUrl}
-                          alt={`Gallery image ${imgIndex + 1}`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
-                          <svg
-                            className="w-10 h-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-                            />
-                          </svg>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                <div key={index} className="my-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+                  {block.images?.map((imageUrl, imgIndex) => (
+                    <button
+                      key={imgIndex}
+                      type="button"
+                      onClick={() => setLightbox({ images: block.images!, index: imgIndex })}
+                      aria-label={`Open photo ${imgIndex + 1}`}
+                      className="group relative aspect-square cursor-pointer overflow-hidden rounded-2xl border-0 bg-ink-900 p-0 shadow-md transition-shadow duration-300 hover:shadow-xl"
+                    >
+                      <img
+                        src={imageUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-ink-950/0 transition-colors duration-300 group-hover:bg-ink-950/40">
+                        <svg
+                          aria-hidden
+                          className="h-10 w-10 text-white opacity-0 drop-shadow-lg transition-opacity duration-300 group-hover:opacity-100"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                        </svg>
+                      </div>
+                    </button>
+                  ))}
                 </div>
               );
 
@@ -317,4 +330,3 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
     </>
   );
 }
-

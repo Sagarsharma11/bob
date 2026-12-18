@@ -1,83 +1,84 @@
 import type { Blog } from '@/types';
 import Link from 'next/link';
+import { LuArrowRight, LuCalendar, LuClock } from 'react-icons/lu';
 import { formatDate, truncateText } from '@/lib/utils';
+import CoverImage from './CoverImage';
 
 interface BlogCardProps {
   blog: Blog;
+  /** Larger horizontal layout for a lead story */
+  featured?: boolean;
 }
 
-export default function BlogCard({ blog }: BlogCardProps) {
+export default function BlogCard({ blog, featured = false }: BlogCardProps) {
+  const href = `/blog/${blog.slug}`;
+
   return (
-    <article className="bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col h-full">
-      {/* Cover Image */}
-      <div className="relative h-48 bg-gradient-to-br from-orange-500 to-blue-600 flex items-center justify-center overflow-hidden">
-        {blog.coverImage ? (
-          <img
-            src={blog.coverImage}
-            alt={blog.title}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-orange-500 to-blue-600 flex items-center justify-center">
-            <span className="text-white text-4xl font-bold opacity-20">
-              {blog.title.charAt(0)}
-            </span>
-          </div>
-        )}
+    <article
+      className={`group relative flex h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-900/10 dark:border-white/10 dark:bg-ink-900 dark:hover:border-brand-500/40 ${
+        featured ? 'flex-col lg:flex-row' : 'flex-col'
+      }`}
+    >
+      {/* Cover */}
+      <div
+        className={`relative shrink-0 overflow-hidden bg-ink-900 ${
+          featured ? 'aspect-[16/9] lg:aspect-auto lg:w-3/5' : 'aspect-[16/9]'
+        }`}
+      >
+        <CoverImage src={blog.coverImage} title={blog.title} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/40 via-transparent to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-grow">
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-3">
+      {/* Body */}
+      <div className={`flex flex-grow flex-col ${featured ? 'p-6 sm:p-8 lg:justify-center' : 'p-6'}`}>
+        <div className="relative z-10 mb-3 flex flex-wrap gap-2">
           {blog.tags.slice(0, 2).map((tag) => (
             <Link
               key={tag}
-              href={`/blog?tag=${tag}`}
-              className="inline-block px-3 py-1 text-xs font-semibold text-white bg-orange-500 hover:bg-blue-600 rounded-full transition-colors"
+              href={`/blog?tag=${encodeURIComponent(tag)}`}
+              className="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-500 hover:text-white dark:bg-brand-500/10 dark:text-brand-300 dark:hover:bg-brand-500 dark:hover:text-white"
             >
               {tag}
             </Link>
           ))}
           {blog.tags.length > 2 && (
-            <span className="inline-block px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-400">
-              +{blog.tags.length - 2}
-            </span>
+            <span className="px-1 py-1 text-xs font-semibold text-slate-400">+{blog.tags.length - 2}</span>
           )}
         </div>
 
-        {/* Title */}
-        <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white hover:text-orange-500 dark:hover:text-orange-400 transition-colors">
-          <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
+        <h3
+          className={`font-bold leading-snug text-ink-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 ${
+            featured ? 'text-2xl sm:text-3xl' : 'text-xl'
+          }`}
+        >
+          {/* Stretched link: the whole card is clickable */}
+          <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+            {blog.title}
+          </Link>
         </h3>
 
-        {/* Description */}
-        <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">
-          {truncateText(blog.description || '', 120)}
+        <p className={`mt-2 flex-grow text-slate-600 dark:text-slate-400 ${featured ? 'text-base' : 'text-sm'}`}>
+          {truncateText(blog.description || '', featured ? 200 : 120)}
         </p>
 
-        {/* Meta */}
-        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500 border-t border-gray-200 dark:border-gray-700 pt-4">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-gray-700 dark:text-gray-300">
-              {blog.author}
+        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5">
+              <LuCalendar aria-hidden className="h-3.5 w-3.5" />
+              {formatDate(blog.date)}
             </span>
-          </div>
-          <div className="flex items-center gap-3">
             {blog.readTime && (
-              <span>{blog.readTime} min read</span>
+              <span className="inline-flex items-center gap-1.5">
+                <LuClock aria-hidden className="h-3.5 w-3.5" />
+                {blog.readTime} min
+              </span>
             )}
-            <span>{formatDate(blog.date)}</span>
           </div>
+          <span className="inline-flex items-center gap-1 font-bold text-brand-600 dark:text-brand-400">
+            Read
+            <LuArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
         </div>
-
-        {/* Read More Button */}
-        <Link
-          href={`/blog/${blog.slug}`}
-          className="mt-4 inline-block w-full text-center px-4 py-2 bg-orange-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors"
-        >
-          Read More
-        </Link>
       </div>
     </article>
   );
