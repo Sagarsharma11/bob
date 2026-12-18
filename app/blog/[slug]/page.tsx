@@ -8,6 +8,7 @@ import { formatDate, headingId, splitNumbered } from '@/lib/utils';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { CricketBall, Stumps } from '@/components/CricketArt';
 import { LuArrowLeft, LuCalendar, LuChevronRight, LuClock } from 'react-icons/lu';
 
 interface BlogDetailPageProps {
@@ -68,6 +69,8 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
     <div>
       {/* Header */}
       <header className="hero-band">
+        <Stumps className="absolute bottom-0 right-[6%] hidden h-48 w-32 text-white/[0.07] lg:block" />
+        <div className="boundary-rope absolute inset-x-0 bottom-0 h-1 opacity-30" aria-hidden />
         <Container>
           <div className="max-w-4xl py-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-400 animate-fade-up">
@@ -195,7 +198,10 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
           <Container>
             <div className="mb-10 flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">Keep reading</p>
+                <p className="eyebrow">
+                  <CricketBall className="h-3.5 w-3.5" />
+                  Keep reading
+                </p>
                 <h2 className="section-title mt-2">Related articles</h2>
               </div>
               <Link href="/blog" className="btn-outline hidden sm:inline-flex">

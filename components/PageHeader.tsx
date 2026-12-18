@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Container from './Container';
+import { CricketBall, Stumps } from './CricketArt';
 
 interface PageHeaderProps {
   eyebrow?: ReactNode;
@@ -14,11 +15,13 @@ export default function PageHeader({ eyebrow, title, description, children, alig
   const centered = align === 'center';
   return (
     <section className="hero-band">
+      <Stumps className="absolute bottom-0 right-[6%] hidden h-40 w-28 text-white/[0.07] md:block" />
+      <div className="boundary-rope absolute inset-x-0 bottom-0 h-1 opacity-30" aria-hidden />
       <Container>
-        <div className={`py-14 sm:py-20 ${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}`}>
+        <div className={`relative py-14 sm:py-20 ${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}`}>
           {eyebrow && (
             <p className={`eyebrow !text-brand-400 animate-fade-up ${centered ? 'justify-center' : ''}`}>
-              <span className="h-px w-6 bg-brand-400" aria-hidden />
+              <CricketBall className="h-4 w-4" />
               {eyebrow}
             </p>
           )}

@@ -15,6 +15,7 @@ import {
 } from 'react-icons/lu';
 import { getAllBlogs, getBlogBySlug, getLatestBlogs } from '@/lib/blogUtils';
 import VideoGallery from '@/components/VideoGallery';
+import { CricketBall, GroundIllustration, Stumps } from '@/components/CricketArt';
 
 /** Reads "Label: value" items from the team stats post so the numbers stay in one place */
 function teamStats() {
@@ -54,7 +55,7 @@ export default function Home() {
           <div className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.25fr_1fr] lg:py-28">
             <div>
               <p className="eyebrow !text-brand-400 animate-fade-up">
-                <span className="h-px w-6 bg-brand-400" aria-hidden />
+                <CricketBall className="h-4 w-4" />
                 Weekend Cricket Club
               </p>
               <h1 className="mt-5 font-display text-[64px] leading-[0.9] text-white animate-fade-up [animation-delay:60ms] sm:text-[88px] lg:text-[104px]">
@@ -78,31 +79,50 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto hidden w-full max-w-sm animate-fade-in [animation-delay:200ms] lg:block">
-              <div className="absolute inset-0 -z-10 rounded-full bg-brand-500/30 blur-3xl" aria-hidden />
-              <div className="overflow-hidden rounded-full border-[10px] border-white/10 bg-white shadow-2xl shadow-brand-500/20">
+            <div className="relative mx-auto w-full max-w-[300px] animate-fade-in [animation-delay:200ms] sm:max-w-sm lg:max-w-md">
+              <div className="absolute inset-4 -z-10 rounded-full bg-turf-500/25 blur-3xl" aria-hidden />
+              <GroundIllustration className="h-auto w-full drop-shadow-2xl" />
+              {/* Team crest on the pitch */}
+              <div className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-4 border-white bg-white shadow-xl shadow-black/40">
                 <Image
                   src="/images/BOB.png"
                   alt="Blasters of Bharat team logo"
-                  width={400}
-                  height={400}
+                  width={240}
+                  height={240}
                   priority
                   className="h-auto w-full scale-[1.45]"
                 />
               </div>
+              {/* Ball circling the ground */}
+              <div className="pointer-events-none absolute left-1/2 top-1/2 -ml-4 -mt-4 [--orbit:150px] sm:[--orbit:178px] lg:[--orbit:205px]">
+                <div className="animate-ball-orbit">
+                  <CricketBall className="h-8 w-8 drop-shadow-lg" />
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Stats strip */}
+          {/* Scoreboard */}
           {heroStats.length > 0 && (
-            <dl className="grid grid-cols-2 divide-white/10 border-t border-white/10 py-8 sm:grid-cols-4 sm:divide-x">
-              {heroStats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse px-2 py-3 text-center sm:px-6">
-                  <dt className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{s.label}</dt>
-                  <dd className="font-display text-5xl text-white sm:text-6xl">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mb-12 overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur">
+              <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-5 py-3">
+                <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-slate-300">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" aria-hidden />
+                  Scoreboard
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-slate-500">All time</span>
+              </div>
+              <dl className="grid grid-cols-2 divide-white/10 sm:grid-cols-4 sm:divide-x">
+                {heroStats.map((s) => (
+                  <div key={s.label} className="flex flex-col-reverse px-4 py-5 text-center">
+                    <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">{s.label}</dt>
+                    <dd className="font-display text-5xl tabular-nums text-amber-300 [text-shadow:0_0_18px_rgba(252,211,77,0.45)] sm:text-6xl">
+                      {s.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           )}
         </Container>
       </section>
@@ -112,7 +132,10 @@ export default function Home() {
         <Container>
           <div className="mb-10 flex items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Fresh off the pitch</p>
+              <p className="eyebrow">
+                <CricketBall className="h-3.5 w-3.5" />
+                Fresh off the pitch
+              </p>
               <h2 className="section-title mt-2">Latest stories</h2>
             </div>
             <Link href="/blog" className="btn-outline hidden sm:inline-flex">
@@ -145,7 +168,10 @@ export default function Home() {
       <section className="border-y border-slate-200 bg-white py-20 dark:border-white/10 dark:bg-ink-900/40">
         <Container>
           <div className="mb-10 max-w-2xl">
-            <p className="eyebrow">Around the club</p>
+            <p className="eyebrow">
+                <CricketBall className="h-3.5 w-3.5" />
+                Around the club
+              </p>
             <h2 className="section-title mt-2">Explore the team</h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -190,7 +216,9 @@ export default function Home() {
       {/* Join CTA */}
       <section className="pb-4">
         <Container>
-          <div className="hero-band rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div className="hero-band relative rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-16">
+            <Stumps className="absolute bottom-0 left-8 hidden h-28 w-20 text-white/10 sm:block" />
+            <Stumps className="absolute bottom-0 right-8 hidden h-28 w-20 text-white/10 sm:block" />
             <h2 className="font-display text-5xl text-white sm:text-6xl">
               Got a bat? <span className="text-brand-500">Join us.</span>
             </h2>

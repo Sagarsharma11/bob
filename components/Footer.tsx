@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { Stumps } from './CricketArt';
 
 const exploreLinks = [
   { href: '/', label: 'Home' },
@@ -28,6 +29,10 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-24 bg-ink-950 text-slate-300">
+      {/* Stumps standing on the boundary line */}
+      <div className="pointer-events-none absolute -top-[52px] left-1/2 -translate-x-1/2 text-ink-950 dark:text-ink-800" aria-hidden>
+        <Stumps className="h-14 w-10" />
+      </div>
       <div className="tricolor h-1 w-full" aria-hidden />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">

@@ -30,6 +30,15 @@ const config: Config = {
           800: "#9a3412",
           900: "#7c2d12",
         },
+        // Outfield green
+        turf: {
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+          700: "#15803d",
+          800: "#166534",
+          900: "#14532d",
+        },
         // Deep navy: hero bands, footer and dark surfaces
         ink: {
           50: "#f4f6fb",
@@ -79,6 +88,10 @@ const config: Config = {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "ball-orbit": {
+          from: { transform: "rotate(0deg) translateX(var(--orbit)) rotate(0deg)" },
+          to: { transform: "rotate(360deg) translateX(var(--orbit)) rotate(-720deg)" },
+        },
         "pop-in": {
           from: { opacity: "0", transform: "translateY(-6px) scale(0.97)" },
           to: { opacity: "1", transform: "translateY(0) scale(1)" },
@@ -88,6 +101,7 @@ const config: Config = {
         "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
         "fade-in": "fade-in 0.3s ease-out both",
         "pop-in": "pop-in 0.18s ease-out both",
+        "ball-orbit": "ball-orbit 14s linear infinite",
       },
     },
   },

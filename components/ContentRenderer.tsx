@@ -147,8 +147,12 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
                   className="group mb-5 mt-12 flex scroll-mt-28 items-center gap-4 first:mt-0"
                 >
                   {num ? (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-display text-2xl text-white shadow-md shadow-brand-500/30">
-                      {num}
+                    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#ef4444,#b91c1c_60%,#7f1d1d)] font-display text-2xl text-white shadow-md shadow-red-900/30">
+                      {/* Seam */}
+                      <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full" aria-hidden>
+                        <path d="M13 5C19 13 19 35 13 43M35 5C29 13 29 35 35 43" fill="none" stroke="#fde2e2" strokeOpacity="0.55" strokeWidth="1.3" strokeDasharray="2 2.5" />
+                      </svg>
+                      <span className="relative">{num}</span>
                     </span>
                   ) : (
                     <span className="h-8 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden />
