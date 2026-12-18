@@ -1,20 +1,28 @@
 {
   "captains": [
     {
+      "name": "Sachin Mishra",
+      "matchesPlayed": 34,
+      "wins": 10,
+      "losses": 24,
+      "winPercentage": 29.41,
+      "leadershipRating": 2.9
+    },
+    {
       "name": "Sagar Sharma",
-      "matchesPlayed": 18,
-      "wins": 9,
-      "losses": 9,
-      "winPercentage": 50,
+      "matchesPlayed": 29,
+      "wins": 12,
+      "losses": 17,
+      "winPercentage": 41.38,
       "leadershipRating": 4.4
     },
     {
-      "name": "Sachin Mishra",
-      "matchesPlayed": 31,
-      "wins": 9,
-      "losses": 22,
-      "winPercentage": 29.03,
-      "leadershipRating": 2.9
+      "name": "Kushagra Singh",
+      "matchesPlayed": 17,
+      "wins": 4,
+      "losses": 13,
+      "winPercentage": 23.53,
+      "leadershipRating": 2.6
     },
     {
       "name": "Gyan Kumar",
@@ -26,14 +34,22 @@
     },
     {
       "name": "Abhinav Upadhyay",
-      "matchesPlayed": 2,
+      "matchesPlayed": 3,
       "wins": 1,
-      "losses": 1,
-      "winPercentage": 50,
+      "losses": 2,
+      "winPercentage": 33.33,
       "leadershipRating": 3.0
     },
     {
-      "name": "Pawan",
+      "name": "Abhay Mehta",
+      "matchesPlayed": 1,
+      "wins": 0,
+      "losses": 1,
+      "winPercentage": 0.0,
+      "leadershipRating": 1.0
+    },
+    {
+      "name": "Pavan",
       "matchesPlayed": 1,
       "wins": 0,
       "losses": 1,
