@@ -16,6 +16,7 @@ interface Captain {
   losses: number;
   winPercentage: number;
   leadershipRating: number;
+  title?: string;
 }
 
 const rankColors = [
@@ -176,6 +177,10 @@ export default function CaptainsCorner() {
           const rankStyle = rankColors[index] || null;
           const RankIcon = rankStyle?.icon;
           const isTop3 = index < 3;
+          // A fixed title (e.g. Vice Captain) wins; rank labels never hand out a title someone already holds
+          const heldTitles = sorted.map(c => c.title).filter(Boolean);
+          const rankLabel = isTop3 && rankStyle && !heldTitles.includes(rankStyle.label) ? rankStyle.label : null;
+          const badgeLabel = captain.title || rankLabel;
 
           return (
             <div
@@ -221,17 +226,19 @@ export default function CaptainsCorner() {
                         }`}>
                           {captain.name}
                         </h2>
-                        {isTop3 && (
+                        {badgeLabel && (
                           <span className={`
                             text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full
-                            ${index === 0
+                            ${captain.title
+                              ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                              : index === 0
                               ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
                               : index === 1
                                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                                 : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
                             }
                           `}>
-                            {rankStyle?.label}
+                            {badgeLabel}
                           </span>
                         )}
                       </div>
