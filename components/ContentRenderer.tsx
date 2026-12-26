@@ -120,6 +120,65 @@ function splitStat(item: string): [string, string] {
   return [item, ''];
 }
 
+// Longest value that still reads well as a large number in a stat tile
+const MAX_TILE_VALUE = 12;
+// Longest label that fits the name column of a detail list
+const MAX_COLUMN_LABEL = 26;
+
+// Makes the leading figure stand out, e.g. "60* off 36", "3 for 23"
+function DetailValue({ value }: { value: string }) {
+  const figure = value.match(/^\d+(?:\*(?: off \d+)?| wickets? for \d+ runs| (?:for|off) \d+)/)?.[0];
+  if (!figure) return <>{value}</>;
+  return (
+    <>
+      <strong className="font-bold text-ink-900 dark:text-white">{figure}</strong>
+      {value.slice(figure.length)}
+    </>
+  );
+}
+
+// "Label: longer text" items as one compact bulleted card
+function DetailList({ items }: { items: string[] }) {
+  const rows = items.map(splitStat);
+  const inColumns = rows.every(([label, value]) => !value || label.length <= MAX_COLUMN_LABEL);
+
+  return (
+    <ul className="mb-8 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:divide-white/5 dark:border-white/10 dark:bg-ink-900/60">
+      {rows.map(([label, value], index) => {
+        const isAward = /player of the match/i.test(`${label} ${value}`);
+        // "3 for 23, Player of the Match" shows the award as a badge instead
+        const text = value.replace(/,\s*player of the match$/i, "");
+        const hasBadge = text !== value;
+        return (
+          <li
+            key={index}
+            className={`flex gap-3 px-4 py-3 sm:px-5 ${isAward ? "bg-brand-50 dark:bg-brand-500/10" : ""}`}
+          >
+            <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-brand-500" aria-hidden />
+            {value ? (
+              <div
+                className={`min-w-0 flex-1 text-base leading-7 ${inColumns ? "sm:grid sm:grid-cols-[11rem_1fr] sm:gap-4" : ""}`}
+              >
+                <p className="font-bold text-ink-900 dark:text-white">{label}</p>
+                <p className="text-slate-600 dark:text-slate-300">
+                  <DetailValue value={text} />{" "}
+                  {hasBadge && (
+                    <span className="inline-block whitespace-nowrap rounded-full bg-brand-700 px-2.5 text-xs font-bold leading-6 text-white">
+                      Player of the Match
+                    </span>
+                  )}
+                </p>
+              </div>
+            ) : (
+              <p className="min-w-0 flex-1 text-base leading-7 text-slate-600 dark:text-slate-300">{label}</p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function ContentRenderer({ content }: ContentRendererProps) {
   const [expandedCode, setExpandedCode] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
@@ -191,10 +250,18 @@ export default function ContentRenderer({ content }: ContentRendererProps) {
               );
 
             case "list": {
-              // Lists whose items look like "Label: value" render as stat tiles
+              // "Label: value" lists: tiles for short figures, a compact list for longer text
               const isStats = block.items?.some(
                 (item) => item.includes(":") || item.includes("|"),
               );
+
+              const fitsTiles = block.items?.every(
+                (item) => splitStat(item)[1].length <= MAX_TILE_VALUE,
+              );
+
+              if (isStats && !fitsTiles) {
+                return <DetailList key={index} items={block.items ?? []} />;
+              }
 
               if (isStats) {
                 return (
